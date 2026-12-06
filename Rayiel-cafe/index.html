@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAYIEL CAFE — Pesan & Nikmati</title>
+<meta name="description" content="RAYIEL CAFE — coffee shop dengan beragam varian kopi, coklat, matcha, squash, milk, tea, makanan berat, snack, bakery & dessert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400&family=Lora:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#FFF9FB;
+  --pink-50:#FFF1F7;
+  --pink-100:#FFE0EE;
+  --pink-200:#FFC2DE;
+  --pink-300:#FF9CC7;
+  --pink-400:#F97FB4;
+  --pink-500:#EE5F9D;
+  --pink-600:#DD4387;
+  --pink-700:#B93370;
+  --ink:#4A2C3B;
+  --ink-soft:#8A6376;
+  --white:#FFFFFF;
+  --cream:#FFFDFE;
+  --shadow:0 10px 30px rgba(238,95,157,.12);
+  --shadow-lg:0 24px 60px rgba(238,95,157,.18);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:"Lora",Georgia,serif}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--pink-200)}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--pink-50)}
+::-webkit-scrollbar-thumb{background:var(--pink-300);border-radius:99px;border:2px solid var(--pink-50)}
+
+/* ---------- utilities ---------- */
+.container{width:min(1180px,92%);margin:0 auto}
+.hidden{display:none!important}
+.btn{
+  border:none;border-radius:99px;padding:14px 26px;font-weight:700;font-size:15px;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:active{transform:scale(.96)}
+.btn-pink{background:linear-gradient(135deg,var(--pink-400),var(--pink-600));color:#fff;box-shadow:0 10px 24px rgba(238,95,157,.35)}
+.btn-pink:hover{box-shadow:0 14px 34px rgba(238,95,157,.45);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--pink-600);border:1.5px solid var(--pink-200)}
+.btn-ghost:hover{background:var(--pink-50)}
+.btn-soft{background:var(--pink-100);color:var(--pink-700)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--pink-100);color:var(--pink-700);
+  padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+
+/* ---------- LOGIN ---------- */
+#loginScreen{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(60vw 60vw at 15% 10%,#FFD9EA 0%,transparent 60%),
+    radial-gradient(50vw 50vw at 90% 90%,#FFE7F2 0%,transparent 60%),
+    linear-gradient(160deg,#FFF6FA,#FFE9F3);
+  padding:24px;overflow-y:auto;
+}
+.login-box{width:min(920px,100%);text-align:center;animation:fadeUp .7s ease both}
+.login-logo{font-size:clamp(42px,7vw,72px);font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.login-logo span{color:var(--pink-500)}
+.login-tag{color:var(--ink-soft);margin:10px 0 38px;font-size:16px}
+.login-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:720px){.login-cards{grid-template-columns:1fr}}
+.login-card{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+  border:1.5px solid #fff;border-radius:28px;padding:38px 30px;text-align:left;
+  box-shadow:var(--shadow-lg);transition:transform .25s ease,box-shadow .25s ease;
+  position:relative;overflow:hidden;
+}
+.login-card:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(238,95,157,.25)}
+.login-card::before{
+  content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,var(--pink-100),transparent 70%);
+}
+.login-card h3{font-size:24px;margin-bottom:8px}
+.login-card p{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin-bottom:22px}
+.login-icon{
+  width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--pink-100),#fff);border:1.5px solid var(--pink-200);margin-bottom:18px;
+}
+.login-icon svg{width:28px;height:28px;stroke:var(--pink-600)}
+.login-form{display:flex;flex-direction:column;gap:10px}
+.login-form input{
+  padding:14px 18px;border-radius:14px;border:1.5px solid var(--pink-200);background:#fff;
+  font-size:15px;color:var(--ink);outline:none;transition:border .2s;
+}
+.login-form input:focus{border-color:var(--pink-400)}
+.login-hint{font-size:12px;color:var(--ink-soft);margin-top:8px}
+.login-err{color:#D43D5B;font-size:13px;font-weight:600;display:none}
+
+/* ---------- HEADER ---------- */
+header.site{
+  position:sticky;top:0;z-index:90;
+  background:rgba(255,249,251,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--pink-100);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{font-family:"Lora",serif;font-size:24px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--pink-500)}
+.nav-links{display:flex;gap:26px}
+.nav-links a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:14.5px;transition:color .2s}
+.nav-links a:hover{color:var(--pink-600)}
+@media(max-width:860px){.nav-links{display:none}}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  position:relative;width:46px;height:46px;border-radius:16px;border:1.5px solid var(--pink-200);
+  background:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.icon-btn:hover{background:var(--pink-50)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--pink-600)}
+.cart-count{
+  position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;
+  background:var(--pink-500);color:#fff;font-size:11.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(238,95,157,.4);
+}
+.user-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--pink-200);
+  padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.user-chip b{color:var(--pink-600)}
+.logout{background:none;border:none;color:var(--ink-soft);font-size:13px;font-weight:700;text-decoration:underline}
+.logout:hover{color:var(--pink-600)}
+
+/* ---------- HERO ---------- */
+.hero{padding:64px 0 40px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.08;font-weight:700;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--pink-500)}
+.hero p{color:var(--ink-soft);font-size:16.5px;line-height:1.7;margin:20px 0 30px;max-width:52ch}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.hero-stats b{display:block;font-family:"Lora",serif;font-size:26px;color:var(--pink-600)}
+.hero-stats span{font-size:13px;color:var(--ink-soft)}
+.hero-visual{position:relative}
+.hero-img{
+  width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:38px;
+  box-shadow:var(--shadow-lg);border:6px solid #fff;transform:rotate(2deg);
+}
+.hero-blob{
+  position:absolute;inset:auto;z-index:-1;width:130%;height:130%;top:-15%;left:-15%;
+  background:radial-gradient(circle at 60% 40%,var(--pink-100),transparent 65%);
+}
+.float-card{
+  position:absolute;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);
+  padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;
+  border:1.5px solid var(--pink-100);animation:floaty 4.5s ease-in-out infinite;
+}
+.float-card .dot{width:10px;height:10px;border-radius:50%;background:#3ECF8E;box-shadow:0 0 0 5px rgba(62,207,142,.18)}
+.fc1{top:8%;left:-6%}
+.fc2{bottom:10%;right:-4%;animation-delay:1.6s}
+@media(max-width:900px){.fc1{left:2%}.fc2{right:2%}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:linear-gradient(90deg,var(--pink-500),var(--pink-400));padding:13px 0;overflow:hidden;transform:rotate(-1deg);margin:26px -2%;}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;animation:scroll 22s linear infinite;width:max-content}
+.marquee span{color:#fff;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- MENU ---------- */
+.menu-section{padding:56px 0 30px}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head h2{font-size:clamp(28px,3.6vw,40px)}
+.section-head p{color:var(--ink-soft);margin-top:8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 10px}
+.chip{
+  border:1.5px solid var(--pink-200);background:#fff;color:var(--ink-soft);
+  padding:10px 20px;border-radius:99px;font-weight:700;font-size:13.5px;transition:all .2s;
+}
+.chip:hover{border-color:var(--pink-400);color:var(--pink-600)}
+.chip.active{background:var(--pink-500);border-color:var(--pink-500);color:#fff;box-shadow:0 8px 20px rgba(238,95,157,.35)}
+.search-wrap{display:flex;justify-content:center;margin:14px 0 30px}
+.search-wrap input{
+  width:min(440px,100%);padding:14px 22px;border-radius:99px;border:1.5px solid var(--pink-200);
+  background:#fff;font-size:14.5px;outline:none;transition:border .2s,box-shadow .2s;
+}
+.search-wrap input:focus{border-color:var(--pink-400);box-shadow:0 0 0 4px var(--pink-100)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:22px}
+.menu-card{
+  background:var(--cream);border:1.5px solid var(--pink-100);border-radius:var(--radius);
+  overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border .22s ease;
+  display:flex;flex-direction:column;
+}
+.menu-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--pink-200)}
+.menu-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--pink-50)}
+.menu-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.menu-card:hover .menu-photo img{transform:scale(1.07)}
+.menu-photo .tag{
+  position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--pink-600);
+  font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 12px;border-radius:99px;backdrop-filter:blur(4px);
+}
+.menu-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.menu-body h4{font-size:16.5px;font-weight:800}
+.menu-body p{font-size:12.5px;color:var(--ink-soft);line-height:1.55;flex:1}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.price{font-family:"Lora",serif;font-weight:700;font-size:17px;color:var(--pink-600)}
+.price small{font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;color:var(--ink-soft);font-weight:600}
+.add-btn{
+  width:42px;height:42px;border-radius:14px;border:none;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));color:#fff;
+  font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 18px rgba(238,95,157,.35);transition:transform .18s;
+}
+.add-btn:hover{transform:rotate(90deg) scale(1.05)}
+.empty-menu{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:50px 0;font-size:15px}
+
+/* ---------- MODAL / DRAWER ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:120;background:rgba(74,44,59,.45);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{
+  background:var(--cream);border-radius:26px;width:min(520px,100%);max-height:92vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);transform:translateY(24px) scale(.97);transition:transform .28s ease;
+}
+.overlay.open .sheet{transform:none}
+.sheet-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sheet-body{padding:22px 24px 26px}
+.sheet-body h3{font-size:23px;margin-bottom:6px}
+.sheet-body .desc{color:var(--ink-soft);font-size:13.5px;line-height:1.6;margin-bottom:18px}
+.opt-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  border:1.5px solid var(--pink-200);background:#fff;border-radius:14px;padding:10px 16px;
+  font-size:13.5px;font-weight:700;color:var(--ink-soft);transition:all .18s;flex:1;min-width:100px;
+}
+.pill small{display:block;font-weight:600;font-size:11px;color:var(--pink-500)}
+.pill.active{border-color:var(--pink-500);background:var(--pink-50);color:var(--pink-700);box-shadow:0 0 0 3px var(--pink-100)}
+.qty-row{display:flex;align-items:center;gap:14px;margin:18px 0}
+.qty-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--pink-200);background:#fff;font-size:19px;font-weight:800;color:var(--pink-600)}
+.qty-val{font-size:19px;font-weight:800;min-width:26px;text-align:center}
+.note-input{width:100%;border:1.5px solid var(--pink-200);border-radius:14px;padding:12px 15px;font-size:13.5px;background:#fff;outline:none;resize:none}
+.note-input:focus{border-color:var(--pink-400)}
+.sheet-total{display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px;font-size:15px}
+.sheet-total b{font-family:"Lora",serif;font-size:22px;color:var(--pink-600)}
+.sheet .btn{width:100%}
+
+/* ---------- CART DRAWER ---------- */
+#cartDrawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:130;background:var(--cream);
+  box-shadow:-20px 0 60px rgba(238,95,157,.18);transform:translateX(105%);transition:transform .32s ease;
+  display:flex;flex-direction:column;
+}
+#cartDrawer.open{transform:none}
+.drawer-head{padding:22px 22px 16px;border-bottom:1.5px solid var(--pink-100);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h3{font-size:21px}
+.close-x{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--pink-200);background:#fff;font-size:17px;color:var(--pink-600)}
+.cart-items{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.cart-item{display:flex;gap:12px;background:#fff;border:1.5px solid var(--pink-100);border-radius:18px;padding:12px}
+.cart-item img{width:64px;height:64px;border-radius:13px;object-fit:cover}
+.cart-item .ci-body{flex:1}
+.cart-item h5{font-size:14px;font-weight:800}
+.cart-item .ci-opt{font-size:11.5px;color:var(--ink-soft);margin:3px 0 6px;line-height:1.5}
+.ci-qty{display:flex;align-items:center;gap:9px}
+.ci-qty button{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--pink-200);background:#fff;font-weight:800;color:var(--pink-600);font-size:14px}
+.ci-qty span{font-size:13px;font-weight:800;min-width:16px;text-align:center}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.ci-price{font-size:13.5px;font-weight:800;color:var(--pink-600)}
+.ci-del{background:none;border:none;color:#C77;font-size:16px}
+.cart-empty{text-align:center;color:var(--ink-soft);padding:60px 20px;font-size:14.5px}
+.drawer-foot{padding:18px 22px 22px;border-top:1.5px solid var(--pink-100);background:#fff}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-soft);margin-bottom:6px}
+.sum-row.total{font-size:16px;color:var(--ink);font-weight:800;margin:10px 0 14px}
+.sum-row.total b{font-family:"Lora",serif;color:var(--pink-600);font-size:22px}
+.drawer-foot .btn{width:100%}
+
+/* ---------- STRUK ---------- */
+.struk{background:#fff;border-radius:20px;padding:26px 24px;max-width:380px;margin:0 auto;
+  border:1.5px dashed var(--pink-300);font-size:13px;color:var(--ink)}
+.struk-head{text-align:center;border-bottom:1.5px dashed var(--pink-200);padding-bottom:12px;margin-bottom:12px}
+.struk-head h3{font-size:21px;letter-spacing:.12em}
+.struk-head p{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
+.struk-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);margin-bottom:10px}
+.struk-items{border-top:1.5px dashed var(--pink-200);border-bottom:1.5px dashed var(--pink-200);padding:10px 0;margin-bottom:10px}
+.struk-item{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}
+.struk-item .nm{flex:1}
+.struk-item .nm small{display:block;color:var(--ink-soft);font-size:10.5px}
+.struk-item .pr{white-space:nowrap;font-weight:700}
+.struk-sum div{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;color:var(--ink-soft)}
+.struk-sum .grand{font-size:16px;font-weight:800;color:var(--pink-600);border-top:1.5px dashed var(--pink-200);padding-top:7px;margin-top:6px}
+.struk-est{
+  margin-top:12px;background:var(--pink-50);border:1.5px solid var(--pink-200);border-radius:12px;
+  padding:10px 12px;text-align:center;font-size:12px;
+}
+.struk-est b{color:var(--pink-600);font-size:14px}
+.struk-qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.struk-qr .qbox{background:#fff;padding:8px;border:1.5px solid var(--pink-200);border-radius:14px}
+.struk-qr p{font-size:10.5px;color:var(--ink-soft);text-align:center}
+.struk-foot{text-align:center;margin-top:12px;font-size:11px;color:var(--ink-soft)}
+.countdown-big{
+  text-align:center;font-family:"Lora",serif;font-size:34px;font-weight:700;color:var(--pink-600);
+  margin:8px 0;letter-spacing:.04em;
+}
+.progress{height:9px;background:var(--pink-100);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink-300),var(--pink-500));border-radius:99px;transition:width 1s linear}
+.ready-banner{
+  display:none;text-align:center;background:linear-gradient(135deg,#E7FBF1,#D2F6E5);border:1.5px solid #9BE7C4;
+  color:#1E8A5A;border-radius:16px;padding:16px;margin-top:14px;font-weight:800;font-size:15px;
+}
+.ready-banner.show{display:block;animation:pop .5s ease}
+.ready-banner .qbox{background:#fff;padding:8px;border-radius:14px;margin:10px auto 4px;width:fit-content;border:1.5px solid #9BE7C4}
+.ready-banner p{font-size:11px;font-weight:600;color:#3FA87A;margin-top:4px}
+
+/* ---------- ORDER PANEL (pengunjung) ---------- */
+#orderPanel{position:fixed;left:0;right:0;bottom:0;z-index:110;transform:translateY(105%);transition:transform .32s ease;
+  background:var(--cream);border-radius:28px 28px 0 0;box-shadow:0 -20px 60px rgba(238,95,157,.22);
+  max-height:78vh;display:flex;flex-direction:column}
+#orderPanel.open{transform:none}
+.op-head{padding:20px 24px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--pink-100)}
+.op-head h3{font-size:20px}
+.op-body{overflow-y:auto;padding:18px 24px 30px;display:flex;flex-direction:column;gap:16px}
+.order-card{background:#fff;border:1.5px solid var(--pink-100);border-radius:20px;padding:18px}
+.order-card .oc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.order-card .oc-no{font-weight:800;font-size:15px}
+.oc-status{font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:.05em}
+.st-proses{background:#FFF3D6;color:#A9791B}
+.st-siap{background:#D9F7E8;color:#1E8A5A}
+.st-ambil{background:var(--pink-100);color:var(--pink-700)}
+.order-card .oc-items{font-size:12px;color:var(--ink-soft);margin:8px 0;line-height:1.7}
+.order-card .oc-foot{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800;color:var(--pink-600)}
+#fabOrder{
+  position:fixed;bottom:22px;left:22px;z-index:100;display:none;align-items:center;gap:10px;
+  background:#fff;border:1.5px solid var(--pink-200);border-radius:99px;padding:12px 20px;
+  font-weight:800;font-size:14px;color:var(--pink-600);box-shadow:var(--shadow-lg);
+}
+#fabOrder .dot{width:10px;height:10px;border-radius:50%;background:#F5B301;animation:blink 1.2s infinite}
+#fabOrder.siap .dot{background:#3ECF8E}
+
+/* ---------- CASHIER ---------- */
+#cashierView{display:none}
+.kasir-top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+.kasir-top h2{font-size:26px}
+.kasir-tabs{display:flex;gap:8px;background:#fff;border:1.5px solid var(--pink-100);padding:5px;border-radius:99px}
+.kasir-tab{border:none;background:none;padding:9px 20px;border-radius:99px;font-weight:800;font-size:13.5px;color:var(--ink-soft)}
+.kasir-tab.active{background:var(--pink-500);color:#fff;box-shadow:0 6px 14px rgba(238,95,157,.35)}
+.kasir-layout{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start;padding-bottom:70px}
+@media(max-width:980px){.kasir-layout{grid-template-columns:1fr}}
+.kasir-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.k-item{background:#fff;border:1.5px solid var(--pink-100);border-radius:18px;overflow:hidden;text-align:left;padding:0;transition:transform .18s,border .18s}
+.k-item:hover{transform:translateY(-4px);border-color:var(--pink-300)}
+.k-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.k-item .k-body{padding:10px 12px 12px}
+.k-item h5{font-size:13px;font-weight:800;line-height:1.3}
+.k-item p{font-size:12px;color:var(--pink-600);font-weight:800;margin-top:4px}
+.kasir-cart{position:sticky;top:88px;background:var(--cream);border:1.5px solid var(--pink-100);border-radius:24px;overflow:hidden}
+.kasir-cart h3{padding:18px 20px 6px;font-size:19px}
+.kc-items{max-height:300px;overflow-y:auto;padding:10px 20px;display:flex;flex-direction:column;gap:10px}
+.kc-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;background:#fff;border:1px solid var(--pink-100);border-radius:12px;padding:10px 12px}
+.kc-item small{display:block;color:var(--ink-soft);font-size:11px}
+.kc-item button{background:none;border:none;color:#C77;font-size:15px}
+.kc-sum{padding:12px 20px 20px;border-top:1.5px dashed var(--pink-200);background:#fff}
+.pay-input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--pink-200);font-size:15px;outline:none;margin-top:8px}
+.pay-input:focus{border-color:var(--pink-400)}
+.quick-cash{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick-cash button{border:1.5px solid var(--pink-200);background:#fff;border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:800;color:var(--pink-600)}
+.change-row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--ink-soft);margin-top:10px}
+.change-row b{color:var(--pink-600);font-size:16px}
+.kasir-cart .btn{width:100%;margin-top:14px}
+.queue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:70px}
+.queue-card{background:#fff;border:1.5px solid var(--pink-100);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.queue-card .q-top{display:flex;justify-content:space-between;align-items:center}
+.queue-card .q-no{font-weight:800;font-size:16px}
+.queue-card .q-items{font-size:12px;color:var(--ink-soft);line-height:1.7}
+.queue-card .q-timer{font-family:"Lora",serif;font-size:24px;font-weight:700;color:var(--pink-600);text-align:center}
+.queue-card .q-timer.done{color:#1E8A5A}
+.queue-card .btn{padding:11px;font-size:13.5px}
+.queue-empty{text-align:center;color:var(--ink-soft);padding:60px 0;grid-column:1/-1}
+.pickup-box{margin-top:8px;background:var(--pink-50);border:1.5px dashed var(--pink-300);border-radius:14px;padding:10px;display:flex;justify-content:center}
+
+/* ---------- FOOTER / MISC ---------- */
+footer.site{background:linear-gradient(180deg,var(--pink-50),var(--pink-100));margin-top:70px;padding:46px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer h4{font-size:18px;margin-bottom:12px}
+footer p,footer a{font-size:13.5px;color:var(--ink-soft);line-height:1.9;text-decoration:none}
+footer a:hover{color:var(--pink-600)}
+.copyright{text-align:center;margin-top:34px;font-size:12px;color:var(--ink-soft)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:300;
+  background:var(--ink);color:#fff;padding:13px 24px;border-radius:99px;font-size:14px;font-weight:700;
+  box-shadow:0 14px 40px rgba(0,0,0,.25);transition:transform .3s ease;opacity:0;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(max-width:640px){
+  .hero{padding:40px 0 20px}
+  .btn{padding:13px 20px;font-size:14px}
+  .struk{padding:20px 16px}
+}
+@media print{
+  body *{visibility:hidden}
+  .struk-print,.struk-print *{visibility:visible}
+  .struk-print{position:fixed;inset:0;margin:0;border:none;max-width:none}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1 class="login-logo">RAYIEL <span>CAFE</span></h1>
+    <p class="login-tag">Secangkir kehangatan, dibuat spesial untukmu. Silakan masuk untuk melanjutkan.</p>
+    <div class="login-cards">
+      <div class="login-card">
+        <div class="login-icon">
+          <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Masuk sebagai Pengunjung</h3>
+        <p>Lihat menu lengkap, pesan minuman & makanan favoritmu, lalu pantau status pesanan secara real-time.</p>
+        <button class="btn btn-pink" style="width:100%" onclick="loginAs('visitor')">Lihat Menu &amp; Pesan</button>
+      </div>
+      <div class="login-card">
+        <div class="login-icon">
+          <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h2l1.5 4 1.5-6 1.5 4H16"/></svg>
+        </div>
+        <h3>Login Karyawan (Kasir)</h3>
+        <p>Akses sistem kasir: input pesanan, pembayaran tunai, antrian pesanan, dan konfirmasi pengambilan.</p>
+        <form class="login-form" onsubmit="return cashierLogin(event)">
+          <input type="password" id="cashierPass" placeholder="Kata sandi karyawan" autocomplete="off">
+          <div class="login-err" id="loginErr">Kata sandi salah. Coba lagi ya.</div>
+          <button class="btn btn-pink" type="submit">Masuk ke Sistem Kasir</button>
+          <div class="login-hint">Demo — kata sandi: <b>rayiel123</b></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+
+  <!-- ======= VISITOR VIEW ======= -->
+  <div id="visitorView">
+    <header class="site">
+      <div class="container nav">
+        <a class="brand" href="#" onclick="smoothTo('hero');return false">RAYIEL <span>CAFE</span></a>
+        <nav class="nav-links">
+          <a href="#" onclick="smoothTo('hero');return false">Beranda</a>
+          <a href="#" onclick="smoothTo('menu');return false">Menu</a>
+          <a href="#" onclick="smoothTo('tentang');return false">Tentang</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="user-chip" id="userChipVisitor"></div>
+          <button class="icon-btn" onclick="openOrderPanel()" title="Pesanan saya">
+            <svg fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </button>
+          <button class="icon-btn" onclick="openCart()" title="Keranjang">
+            <svg fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button class="logout" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">&#10022; Coffee &middot; Kitchen &middot; Bakery</span>
+          <h1>Ngopi dulu, <em>urusan belakangan.</em></h1>
+          <p>Rayiel Cafe menyajikan puluhan varian kopi, coklat, matcha, squash, milk, dan tea — ditambah makanan berat, camilan, bakery, dan dessert buatan segar setiap hari.</p>
+          <div class="hero-cta">
+            <button class="btn btn-pink" onclick="smoothTo('menu')">Jelajahi Menu</button>
+            <button class="btn btn-ghost" onclick="openOrderPanel()">Cek Pesanan Saya</button>
+          </div>
+          <div class="hero-stats">
+            <div><b>40+</b><span>Menu pilihan</span></div>
+            <div><b>10&ndash;45 mnt</b><span>Estimasi siap</span></div>
+            <div><b>100%</b><span>Bahan segar</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-blob"></div>
+          <img class="hero-img" id="heroImg" alt="Signature drink Rayiel Cafe">
+          <div class="float-card fc1"><span class="dot"></span> Dibuat segar setiap pesanan</div>
+          <div class="float-card fc2">&#9733; 4,9 &mdash; favorit pelanggan</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">Menu Kami</span>
+          <h2 style="margin-top:14px">Apa yang kamu inginkan hari ini?</h2>
+          <p>Pilih kategori atau cari menu favoritmu. Minuman tersedia ukuran Reguler &amp; Big, dengan pilihan gula Less / 50% / 100%.</p>
+        </div>
+        <div class="chips" id="catChips"></div>
+        <div class="search-wrap"><input type="text" id="searchInput" placeholder="Cari kopi susu, matcha, croissant..." oninput="renderMenu()"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <footer class="site" id="tentang">
+      <div class="container foot-grid">
+        <div>
+          <h4 class="serif">RAYIEL <span style="color:var(--pink-500)">CAFE</span></h4>
+          <p>Tempat bertemu, bercerita, dan menikmati waktu. Kami percaya secangkir kopi yang baik bisa membuat harimu lebih baik.</p>
+        </div>
+        <div>
+          <h4>Jam Buka</h4>
+          <p>Senin &ndash; Jumat: 08.00 &ndash; 22.00<br>Sabtu &ndash; Minggu: 08.00 &ndash; 23.00</p>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <p>Jl. Kenangan No. 17, Bandung<br>+62 812-3456-7890<br>halo@rayielcafe.id</p>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 Rayiel Cafe. Dibuat dengan &hearts; dan kopi.</div>
+    </footer>
+
+    <button id="fabOrder" onclick="openOrderPanel()"><span class="dot"></span> Pesanan saya</button>
+  </div>
+
+  <!-- ======= CASHIER VIEW ======= -->
+  <div id="cashierView" class="container">
+    <div class="kasir-top">
+      <div>
+        <span class="badge">Mode Karyawan</span>
+        <h2 style="margin-top:10px">Sistem Kasir Rayiel</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="kasir-tabs">
+          <button class="kasir-tab active" id="tabKasir" onclick="switchKasirTab('kasir')">Kasir</button>
+          <button class="kasir-tab" id="tabAntrian" onclick="switchKasirTab('antrian')">Antrian Pesanan</button>
+        </div>
+        <div class="user-chip" id="userChipKasir"></div>
+        <button class="logout" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+
+    <div id="kasirTab">
+      <div class="kasir-layout">
+        <div>
+          <div class="chips" style="justify-content:flex-start;margin:0 0 16px" id="catChipsKasir"></div>
+          <div class="kasir-menu" id="kasirMenuGrid"></div>
+        </div>
+        <div class="kasir-cart">
+          <h3 class="serif">Pesanan Pelanggan</h3>
+          <div class="kc-items" id="kcItems"></div>
+          <div class="kc-sum">
+            <div class="sum-row"><span>Subtotal</span><span id="kcSubtotal">Rp 0</span></div>
+            <div class="sum-row"><span>PB1 (10%)</span><span id="kcTax">Rp 0</span></div>
+            <div class="sum-row total"><span>Total</span><b id="kcTotal">Rp 0</b></div>
+            <input class="pay-input" type="number" id="cashPaid" placeholder="Uang tunai (Rp)" oninput="calcChange()">
+            <div class="quick-cash">
+              <button type="button" onclick="setCash(50000)">50rb</button>
+              <button type="button" onclick="setCash(100000)">100rb</button>
+              <button type="button" onclick="setCash(150000)">150rb</button>
+              <button type="button" onclick="setCash(200000)">200rb</button>
+            </div>
+            <div class="change-row"><span>Kembalian</span><b id="kcChange">Rp 0</b></div>
+            <button class="btn btn-pink" onclick="kasirCheckout()">Bayar &amp; Cetak Struk</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="antrianTab" class="hidden">
+      <p style="color:var(--ink-soft);font-size:14px;margin-bottom:18px">Pantau semua pesanan — timer berjalan otomatis. Saat timer habis, pesanan berstatus <b style="color:#1E8A5A">SIAP</b> dan pelanggan menunjukkan QR di kasir untuk diambil.</p>
+      <div class="queue-grid" id="queueGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ITEM OPTIONS MODAL ================= -->
+<div class="overlay" id="itemModal" onclick="if(event.target===this)closeItemModal()">
+  <div class="sheet">
+    <img class="sheet-img" id="imImg" alt="">
+    <div class="sheet-body">
+      <h3 id="imName"></h3>
+      <p class="desc" id="imDesc"></p>
+      <div id="imSizeWrap">
+        <div class="opt-label">Ukuran</div>
+        <div class="pills">
+          <button class="pill active" id="sizeReg" onclick="setSize('reg')">Reguler<small>350 ml</small></button>
+          <button class="pill" id="sizeBig" onclick="setSize('big')">Big<small>500 ml &middot; +Rp 5.000</small></button>
+        </div>
+      </div>
+      <div id="imSugarWrap">
+        <div class="opt-label">Level Gula</div>
+        <div class="pills">
+          <button class="pill" onclick="setSugar('less',this)">Less Sugar<small>25%</small></button>
+          <button class="pill" onclick="setSugar('half',this)">50%<small>sedang</small></button>
+          <button class="pill active" onclick="setSugar('full',this)">100%<small>normal</small></button>
+        </div>
+      </div>
+      <div class="opt-label">Jumlah</div>
+      <div class="qty-row">
+        <button class="qty-btn" onclick="changeQty(-1)">&minus;</button>
+        <span class="qty-val" id="imQty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <textarea class="note-input" id="imNote" rows="2" placeholder="Catatan (opsional): tanpa es, extra shot..."></textarea>
+      <div class="sheet-total"><span>Total harga</span><b id="imTotal"></b></div>
+      <button class="btn btn-pink" onclick="addToCart()">Tambah ke Keranjang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CART DRAWER ================= -->
+<div id="cartDrawer">
+  <div class="drawer-head">
+    <h3 class="serif">Keranjang Kamu</h3>
+    <button class="close-x" onclick="closeCart()">&#10005;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
+    <div class="sum-row"><span>PB1 (10%)</span><span id="cartTax">Rp 0</span></div>
+    <div class="sum-row total"><span>Total Bayar</span><b id="cartTotal">Rp 0</b></div>
+    <button class="btn btn-pink" onclick="visitorCheckout()">Checkout &amp; Buat Pesanan</button>
+  </div>
+</div>
+
+<!-- ================= ORDER PANEL (Pengunjung) ================= -->
+<div id="orderPanel">
+  <div class="op-head">
+    <h3 class="serif">Pesanan Saya</h3>
+    <button class="close-x" onclick="closeOrderPanel()">&#10005;</button>
+  </div>
+  <div class="op-body" id="opBody"></div>
+</div>
+
+<!-- ================= STRUK MODAL ================= -->
+<div class="overlay" id="strukModal" onclick="if(event.target===this)closeStruk()">
+  <div class="sheet" style="background:transparent;box-shadow:none;overflow:visible">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+      <button class="close-x" style="background:#fff" onclick="closeStruk()">&#10005;</button>
+    </div>
+    <div class="struk struk-print" id="strukContent"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;justify-content:center">
+      <button class="btn btn-ghost" onclick="window.print()">Cetak Struk</button>
+      <button class="btn btn-pink" onclick="closeStruk()">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const IMG = {
+  kopi1:"https://kimi-web-img.kimi.ai/img/images.presentationgo.com/2637e585c9d8124facc403299b3cc85a906a6a90.jpg",
+  kopi2:"https://kimi-web-img.kimi.ai/img/thegirlonbloor.com/61e176dbbeb451aef44a0df77623d20d7d3103a9.jpg",
+  kopi3:"https://kimi-web-img.kimi.ai/img/instacuppastore.com/dc449ac727bfb13f40ab0331d99b0bc8717616f7.jpg",
+  kopi4:"https://kimi-web-img.kimi.ai/img/media.istockphoto.com/ca494ca02cad7b374e8188d5a21e6d2513de209d.jpg",
+  matcha1:"https://kimi-web-img.kimi.ai/img/cdn.loveandlemons.com/943ea763cedb97c51e4464bdd45db649d1814285.jpg",
+  matcha2:"https://kimi-web-img.kimi.ai/img/www.foodandwine.com/f3f82651a89e89d4782c00f8e502c5f85c11af10.jpg",
+  matcha3:"https://kimi-web-img.kimi.ai/img/gimmedelicious.com/490cb2341c7f225423cdd685e79a531bf9973013.jpg",
+  matcha4:"https://kimi-web-img.kimi.ai/img/aubreyskitchen.com/d2f243f8d5ecb7430a193a5e048265a79d40c1bc.jpg",
+  coklat1:"https://kimi-web-img.kimi.ai/img/res.cloudinary.com/a53627ed592313cca8b6db2d0e7a9ef93bc8a493",
+  coklat2:"https://kimi-web-img.kimi.ai/img/cdn.shopify.com/99218da45d615b9110ff07110fbfca832546cafc.jpg",
+  coklat3:"https://kimi-web-img.kimi.ai/img/media.istockphoto.com/933461b5e5721766939f5a1657f890ea9a2a62a6.jpg",
+  teh1:"https://kimi-web-img.kimi.ai/img/www.torani.com/568dc00636948196c4d948b94ff18f41ecc9a1d7.jpg",
+  teh2:"https://kimi-web-img.kimi.ai/img/shwetainthekitchen.com/ff4a826b6d095573962fdaee540e01f9d5d2029d.jpg",
+  squash1:"https://kimi-web-img.kimi.ai/img/thatrecipe.com/2c3404eb3778045df3e6f9322b0d1f15599268b3.jpg",
+  squash2:"https://kimi-web-img.kimi.ai/img/www.floridacitrus.org/4db740c0fefc3913c780b269f8d2704b1e927eb6.jpg",
+  milk1:"https://kimi-web-img.kimi.ai/img/thumbs.dreamstime.com/640ca0e3969e11b11100ac130c6756a9eeef3007.jpg",
+  milk2:"https://kimi-web-img.kimi.ai/img/media.istockphoto.com/1754b7608dc4b884a73dc79e9721bee8e6139304.jpg",
+  nasi1:"https://kimi-web-img.kimi.ai/img/www.kitchensanctuary.com/06a7a19bb5429ab17e34a1af00a87028c42ea98b.jpg",
+  nasi2:"https://kimi-web-img.kimi.ai/img/www.recipetineats.com/cd04cb8651d830bff9e634f621085ebf2cab0217.jpg",
+  nasi3:"https://kimi-web-img.kimi.ai/img/www.cookmeindonesian.com/bcf64dbce489b9ca25ea5bb7825023208b7aceb6.jpg",
+  pasta1:"https://kimi-web-img.kimi.ai/img/www.recipetineats.com/4a124e21610149ad48a200bee6dd047108d595bb.jpg",
+  pasta2:"https://kimi-web-img.kimi.ai/img/scheckeats.com/25b73d85fe183a20f5fbf12d3fa7565863ecf864.jpg",
+  fries1:"https://kimi-web-img.kimi.ai/img/www.allrecipes.com/65edbc6a7e33ef258451d916127b4ad02e2ff3cb.jpg",
+  fries2:"https://kimi-web-img.kimi.ai/img/www.indianhealthyrecipes.com/d517cc6f7b7b6ea8a8c30dadaadc88e9772272bf.jpg",
+  dimsum:"https://kimi-web-img.kimi.ai/img/www.shutterstock.com/f5ed6c455437d6a5d8dae771c4ae1b15394dd74c.jpg",
+  croissant1:"https://kimi-web-img.kimi.ai/img/www.seriouseats.com/145820c6a561faba2e717c82b16187e5483feeac.jpg",
+  croissant2:"https://kimi-web-img.kimi.ai/img/bakerpedia.com/3728aecb8d565676dc017bc2ea964166b6c5bbba.jpg",
+  croissant3:"https://kimi-web-img.kimi.ai/img/thebutterycrust.com/258a6134ee2ec3f1b0927f8527fa8c1e1903955b.jpg",
+  pastry:"https://kimi-web-img.kimi.ai/img/grapeandfig.com/0bd3b715437d8e95fe3fa9d17f9c4f755aa37f5e.jpg",
+  cinnamon:"https://kimi-web-img.kimi.ai/img/freshbeanbakery.com/5a8eeb5c652deb53d368bc3d9ce06cf2003ac4a6.jpg",
+  cinnamon2:"https://kimi-web-img.kimi.ai/img/bromabakery.com/41e11f00fed53e5accdc4567364948cf68d29f75.jpg",
+  tiramisu1:"https://kimi-web-img.kimi.ai/img/www.cheersonic-food.com/83e66e32dca6af9bb72d1899a57987b76a571a26.jpg",
+  tiramisu2:"https://kimi-web-img.kimi.ai/img/bakerynouveau.com/2b9e7a7aacb34ce28aa8d367f08664cedca5828f.jpg",
+  tiramisu3:"https://kimi-web-img.kimi.ai/img/fuzzandbuzz.com/67971a75e6a8c9d6b0be5a51b302d732e39b0fdd.jpg",
+  panna1:"https://kimi-web-img.kimi.ai/img/www.recipetineats.com/a493e9d20d49dd77bc592d2f1db735a7aad28d0e.jpg",
+  panna2:"https://kimi-web-img.kimi.ai/img/www.allrecipes.com/73fa31022c21cbfc6647946d496aa2d3a514fa24.jpg",
+  cheese1:"https://kimi-web-img.kimi.ai/img/www.elmundoeats.com/3be59bf9f8f532cebb43aaeca91a87df952abe59.jpg",
+  cheese2:"https://kimi-web-img.kimi.ai/img/www.lifeloveandsugar.com/d68d76e8b5d7d45bdc11bfabed8e4f7b0d92022b.jpg"
+};
+
+const CATS = [
+  {id:'all',     label:'Semua'},
+  {id:'kopi',    label:'Kopi'},
+  {id:'coklat',  label:'Coklat Series'},
+  {id:'matcha',  label:'Matcha Series'},
+  {id:'squash',  label:'Squash'},
+  {id:'milk',    label:'Milk'},
+  {id:'tea',     label:'Tea'},
+  {id:'berat',   label:'Makanan Berat'},
+  {id:'ringan',  label:'Makanan Ringan'},
+  {id:'bakery',  label:'Bakery'},
+  {id:'dessert', label:'Dessert'}
+];
+const CAT_LABEL = Object.fromEntries(CATS.map(c=>[c.id,c.label]));
+
+/* type: drink (punya size+sugar) | food */
+const MENUS = [
+  // ---- KOPI ----
+  {id:'k01',cat:'kopi',type:'drink',name:'Kopi Susu Rayiel',price:22000,img:IMG.kopi1,hue:0,desc:'Espresso, susu segar & gula aren — signature kami yang paling dicari.'},
+  {id:'k02',cat:'kopi',type:'drink',name:'Iced Latte',price:24000,img:IMG.kopi2,hue:0,desc:'Espresso lembut bertemu susu dingin; klasik yang tak pernah salah.'},
+  {id:'k03',cat:'kopi',type:'drink',name:'Cappuccino',price:25000,img:IMG.kopi3,hue:0,desc:'Foam tebal, taburan cocoa, dan rasa hangat khas Italia.'},
+  {id:'k04',cat:'kopi',type:'drink',name:'Espresso',price:18000,img:IMG.kopi3,hue:8,desc:'Double shot arabika medium-dark roast, bold dan aromatik.'},
+  {id:'k05',cat:'kopi',type:'drink',name:'Americano',price:20000,img:IMG.kopi4,hue:0,desc:'Espresso dengan air panas/dingin; clean, simple, no sugar needed.'},
+  {id:'k06',cat:'kopi',type:'drink',name:'Karamel Macchiato',price:28000,img:IMG.kopi4,hue:12,desc:'Espresso, susu, vanilla dan drizzle karamel premium.'},
+  {id:'k07',cat:'kopi',type:'drink',name:'Mocha Latte',price:27000,img:IMG.coklat2,hue:0,desc:'Perpaduan espresso dan dark chocolate, creamy dan nagih.'},
+  {id:'k08',cat:'kopi',type:'drink',name:'Affogato Rayiel',price:26000,img:IMG.kopi2,hue:14,desc:'Es krim vanila dilelehkan dengan shot espresso panas.'},
+  // ---- COKLAT ----
+  {id:'c01',cat:'coklat',type:'drink',name:'Dark Chocolate',price:24000,img:IMG.coklat1,hue:0,desc:'Coklat dark 64% dilelehkan, pekat, tidak terlalu manis.'},
+  {id:'c02',cat:'coklat',type:'drink',name:'Choco Milk',price:22000,img:IMG.coklat2,hue:0,desc:'Coklat susu klasik — favorit semua usia.'},
+  {id:'c03',cat:'coklat',type:'drink',name:'Choco Hazelnut',price:26000,img:IMG.coklat3,hue:0,desc:'Coklat creamy dengan aroma hazelnut yang wangi.'},
+  {id:'c04',cat:'coklat',type:'drink',name:'Choco Mint',price:25000,img:IMG.coklat1,hue:20,desc:'Dark chocolate dengan sentuhan mint segar.'},
+  {id:'c05',cat:'coklat',type:'drink',name:'Coklat Klasik Panas',price:23000,img:IMG.coklat3,hue:10,desc:'Hot chocolate pekat, pas menemani hujan & obrolan panjang.'},
+  // ---- MATCHA ----
+  {id:'m01',cat:'matcha',type:'drink',name:'Matcha Latte',price:25000,img:IMG.matcha1,hue:0,desc:'Matcha ceremonial grade whisked dengan susu segar.'},
+  {id:'m02',cat:'matcha',type:'drink',name:'Iced Matcha',price:24000,img:IMG.matcha2,hue:0,desc:'Matcha dingin berlapis susu; segar dan earthy.'},
+  {id:'m03',cat:'matcha',type:'drink',name:'Matcha Cream Frappe',price:28000,img:IMG.matcha4,hue:0,desc:'Blended matcha dengan whipped cream & taburan matcha bubuk.'},
+  {id:'m04',cat:'matcha',type:'drink',name:'Matcha Almond',price:27000,img:IMG.matcha3,hue:0,desc:'Matcha latte dengan susu almond; nutty dan lembut.'},
+  {id:'m05',cat:'matcha',type:'drink',name:'Hot Matcha Susu',price:25000,img:IMG.matcha2,hue:15,desc:'Matcha hangat dengan susu, menenangkan di sore hari.'},
+  // ---- SQUASH ----
+  {id:'s01',cat:'squash',type:'drink',name:'Squash Orange',price:20000,img:IMG.squash1,hue:0,desc:'Sirup jeruk, soda dingin & irisan jeruk segar.'},
+  {id:'s02',cat:'squash',type:'drink',name:'Squash Lemon',price:20000,img:IMG.teh2,hue:0,desc:'Lemon squash yang asam segar, dipercantik mint.'},
+  {id:'s03',cat:'squash',type:'drink',name:'Squash Strawberry',price:22000,img:IMG.squash2,hue:340,desc:'Soda strawberry merah muda, manis dan bubbly.'},
+  {id:'s04',cat:'squash',type:'drink',name:'Squash Lychee',price:22000,img:IMG.squash2,hue:0,desc:'Leci segar dengan soda, wangi dan menyegarkan.'},
+  {id:'s05',cat:'squash',type:'drink',name:'Squash Kiwi',price:22000,img:IMG.teh2,hue:60,desc:'Kiwi squash hijau segar dengan perasan jeruk nipis.'},
+  // ---- MILK ----
+  {id:'w01',cat:'milk',type:'drink',name:'Fresh Milk',price:15000,img:IMG.milk1,hue:0,desc:'Susu segar full cream, dingin atau hangat.'},
+  {id:'w02',cat:'milk',type:'drink',name:'Chocolate Milk',price:18000,img:IMG.coklat2,hue:0,desc:'Susu coklat creamy buatan sendiri.'},
+  {id:'w03',cat:'milk',type:'drink',name:'Strawberry Milk',price:18000,img:IMG.milk1,hue:330,desc:'Susu stroberi pink yang manis dan lucu.'},
+  {id:'w04',cat:'milk',type:'drink',name:'Banana Milk',price:18000,img:IMG.milk2,hue:25,desc:'Pisang segar diblender dengan susu; alami tanpa esens.'},
+  {id:'w05',cat:'milk',type:'drink',name:'Milk Honey Warm',price:17000,img:IMG.milk2,hue:0,desc:'Susu hangat dengan madu murni — penenang terbaik.'},
+  // ---- TEA ----
+  {id:'t01',cat:'tea',type:'drink',name:'Teh Manis',price:12000,img:IMG.teh1,hue:0,desc:'Teh melati diseduh pekat, bisa panas atau dingin.'},
+  {id:'t02',cat:'tea',type:'drink',name:'Lemon Tea',price:15000,img:IMG.teh2,hue:0,desc:'Teh hitam dengan lemon segar dan es batu.'},
+  {id:'t03',cat:'tea',type:'drink',name:'Thai Tea',price:18000,img:IMG.teh1,hue:20,desc:'Teh thai creamy khas dengan susu kental manis.'},
+  {id:'t04',cat:'tea',type:'drink',name:'Green Tea',price:15000,img:IMG.matcha3,hue:0,desc:'Teh hijau premium, seduhan jernih menenangkan.'},
+  {id:'t05',cat:'tea',type:'drink',name:'Earl Grey Tea',price:16000,img:IMG.teh1,hue:35,desc:'Bergamot wangi, disajikan dengan potongan lemon.'},
+  {id:'t06',cat:'tea',type:'drink',name:'Teh Tarik',price:17000,img:IMG.teh2,hue:15,desc:'Teh tarik tarikan panjang, creamy khas nusantara.'},
+  // ---- MAKANAN BERAT ----
+  {id:'b01',cat:'berat',type:'food',name:'Nasi Goreng Spesial',price:30000,img:IMG.nasi1,hue:0,desc:'Nasi goreng ayam dengan telur mata sapi & kerupuk.'},
+  {id:'b02',cat:'berat',type:'food',name:'Nasi Goreng Kampung',price:28000,img:IMG.nasi2,hue:0,desc:'Gorengan api besar bumbu kampung, ikan asin, sambal.'},
+  {id:'b03',cat:'berat',type:'food',name:'Mie Goreng Jawa',price:28000,img:IMG.nasi3,hue:0,desc:'Mie goreng manis-gurih dengan ayam suwir & telur.'},
+  {id:'b04',cat:'berat',type:'food',name:'Spaghetti Aglio Olio',price:32000,img:IMG.pasta1,hue:0,desc:'Olive oil, bawang putih, chili flake & parsley segar.'},
+  {id:'b05',cat:'berat',type:'food',name:'Spaghetti Carbonara',price:34000,img:IMG.pasta2,hue:0,desc:'Saus creamy keju parmesan dengan beef bits gurih.'},
+  {id:'b06',cat:'berat',type:'food',name:'Chicken Sandwich',price:27000,img:IMG.pastry,hue:0,desc:'Roti sourdough, ayam crispy, telur & saus rayiel.'},
+  {id:'b07',cat:'berat',type:'food',name:'Rice Bowl Chicken Katsu',price:30000,img:IMG.nasi1,hue:18,desc:'Ayam katsu renyah, saus katsu, nasi hangat & salad.'},
+  // ---- MAKANAN RINGAN ----
+  {id:'r01',cat:'ringan',type:'food',name:'French Fries',price:20000,img:IMG.fries1,hue:0,desc:'Kentang goreng renyah dengan saus tomat & mayonnaise.'},
+  {id:'r02',cat:'ringan',type:'food',name:'Cheese Fries',price:23000,img:IMG.fries2,hue:0,desc:'Fries dengan lelehan keju cheddar dan taburan oregano.'},
+  {id:'r03',cat:'ringan',type:'food',name:'Dimsum (5 pcs)',price:18000,img:IMG.dimsum,hue:0,desc:'Siomay ayam udang kukus, disajikan dengan saus spesial.'},
+  {id:'r04',cat:'ringan',type:'food',name:'Chicken Wings (4 pcs)',price:25000,img:IMG.fries2,hue:320,desc:'Sayap ayam goreng bumbu balado madu, renyah di luar.'},
+  {id:'r05',cat:'ringan',type:'food',name:'Pisang Goreng Crispy',price:18000,img:IMG.fries1,hue:30,desc:'Pisang tanduk goreng tepung renyah, cocolan saus coklat.'},
+  {id:'r06',cat:'ringan',type:'food',name:'Cireng Rujak',price:15000,img:IMG.dimsum,hue:280,desc:'Cireng isi ayam, disajikan dengan bumbu rujak pedas-manis.'},
+  // ---- BAKERY ----
+  {id:'y01',cat:'bakery',type:'food',name:'Butter Croissant',price:18000,img:IMG.croissant2,hue:0,desc:'52 lapis mentega premium, dipanggang fresh setiap pagi.'},
+  {id:'y02',cat:'bakery',type:'food',name:'Almond Croissant',price:22000,img:IMG.croissant1,hue:0,desc:'Croissant dengan filling frangipane & taburan almond panggang.'},
+  {id:'y03',cat:'bakery',type:'food',name:'Pain au Chocolat',price:22000,img:IMG.croissant3,hue:0,desc:'Pastry coklat batang Belgia di dalam lipatan renyah.'},
+  {id:'y04',cat:'bakery',type:'food',name:'Cinnamon Roll',price:20000,img:IMG.cinnamon,hue:0,desc:'Gulungan kayu manis dengan glaze cream cheese.'},
+  {id:'y05',cat:'bakery',type:'food',name:'Cinnamon Roll Cream',price:24000,img:IMG.cinnamon2,hue:0,desc:'Cinnamon roll lembut dengan frosting cream cheese melimpah.'},
+  {id:'y06',cat:'bakery',type:'food',name:'Danish Pastry',price:20000,img:IMG.pastry,hue:0,desc:'Aneka pastry puff isi coklat, keju & buah.'},
+  // ---- DESSERT ----
+  {id:'d01',cat:'dessert',type:'food',name:'Tiramisu Classico',price:25000,img:IMG.tiramisu1,hue:0,desc:'Mascarpone lembut dengan ladyfinger rendam espresso.'},
+  {id:'d02',cat:'dessert',type:'food',name:'Tiramisu Cake Slice',price:25000,img:IMG.tiramisu2,hue:0,desc:'Slice tiramisu kue dengan layer coklat & krim.'},
+  {id:'d03',cat:'dessert',type:'food',name:'Panna Cotta Berry',price:22000,img:IMG.panna1,hue:0,desc:'Panna cotta silky dengan saus berry asam-manis.'},
+  {id:'d04',cat:'dessert',type:'food',name:'Panna Cotta Vanilla Buah',price:22000,img:IMG.panna2,hue:0,desc:'Vanilla panna cotta segar dengan aneka buah.'},
+  {id:'d05',cat:'dessert',type:'food',name:'Strawberry Cheesecake',price:26000,img:IMG.cheese1,hue:0,desc:'Cheesecake pink dengan topping stroberi segar.'},
+  {id:'d06',cat:'dessert',type:'food',name:'Classic Cheesecake',price:26000,img:IMG.cheese2,hue:0,desc:'Cheesecake New York style dengan saus berry.'},
+  {id:'d07',cat:'dessert',type:'food',name:'Tiramisu Cream Puff',price:23000,img:IMG.tiramisu3,hue:0,desc:'Potongan krim tiramisu ringan, pas untuk penutup.'}
+];
+
+const SIZE_LABEL = {reg:'Reguler 350ml', big:'Big 500ml'};
+const SUGAR_LABEL = {less:'Less Sugar (25%)', half:'Gula 50%', full:'Gula 100%'};
+const TAX_RATE = 0.10;
+const BIG_EXTRA = 5000;
+
+/* ================= STATE & UTILS ================= */
+let cart = [];                 // item visitor
+let kCart = [];                // item kasir
+let orders = [];               // semua pesanan (localStorage)
+let currentItem = null;        // item terpilih di modal
+let modalSize = 'reg', modalSugar = 'full', modalQty = 1;
+let activeCat = 'all', kasirCat = 'all';
+let role = null;
+
+const $ = s => document.querySelector(s);
+const rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const menuById = id => MENUS.find(m=>m.id===id);
+const itemPrice = it => { const m = menuById(it.id); let p = m.price; if(m.type==='drink' && it.size==='big') p += BIG_EXTRA; return p * it.qty; };
+function saveOrders(){ localStorage.setItem('rayiel_orders', JSON.stringify(orders)); }
+function loadOrders(){ try{ orders = JSON.parse(localStorage.getItem('rayiel_orders')||'[]'); }catch(e){ orders=[]; } }
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+/* fallback gambar: ilustrasi gelas semi-realistik bergaya pink */
+function imgFallback(el, name){
+  el.onerror = null;
+  const initial = (name||'R').charAt(0);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'>
+    <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0' stop-color='#FFE0EE'/><stop offset='1' stop-color='#FFC2DE'/></linearGradient></defs>
+    <rect width='600' height='450' fill='url(#g)'/>
+    <g transform='translate(300,225)'>
+      <path d='M-46 -90 h92 l-14 160 a14 14 0 0 1 -14 12 h-36 a14 14 0 0 1 -14 -12 z' fill='#fff' opacity='0.9'/>
+      <path d='M-40 -20 h80 l-10 80 a14 14 0 0 1 -14 10 h-32 a14 14 0 0 1 -14 -10 z' fill='#EE5F9D' opacity='0.55'/>
+      <ellipse cx='0' cy='-90' rx='46' ry='9' fill='#fff' opacity='0.95'/>
+      <rect x='20' y='-150' width='8' height='80' rx='4' fill='#DD4387' transform='rotate(12 24 -110)'/>
+    </g>
+    <text x='300' y='400' text-anchor='middle' font-family='Georgia' font-size='30' fill='#B93370' font-style='italic'>${initial}</text>
+  </svg>`;
+  el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+/* estimasi waktu siap (menit) berdasarkan isi keranjang */
+function estimateMinutes(items){
+  let min = 6;
+  items.forEach(it=>{
+    const m = menuById(it.id);
+    if(m.type==='drink') min += 2 * it.qty;
+    else if(m.cat==='berat') min += 8 * it.qty;
+    else if(m.cat==='ringan') min += 4 * it.qty;
+    else min += 3 * it.qty; // bakery & dessert
+  });
+  return Math.max(10, Math.min(45, Math.round(min)));
+}
+
+function nextOrderNo(){
+  const seq = parseInt(localStorage.getItem('rayiel_seq')||'1000',10) + 1;
+  localStorage.setItem('rayiel_seq', String(seq));
+  return 'RY-' + seq;
+}
+
+function makeQR(containerId, text){
+  const box = document.getElementById(containerId);
+  if(!box) return;
+  box.innerHTML = '';
+  if(window.QRCode){
+    new QRCode(box, { text, width:110, height:110, colorDark:'#B93370', colorLight:'#ffffff' });
+  } else {
+    box.innerHTML = '<div style="font-size:11px;color:#B93370;font-weight:700;padding:12px;border:1.5px dashed #FFC2DE;border-radius:10px">'+text+'</div>';
+  }
+}
+
+/* ================= LENIS SMOOTH SCROLL ================= */
+let lenis = null;
+try{
+  if(window.Lenis){
+    lenis = new Lenis({ duration:1.15, smoothWheel:true });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+}catch(e){ lenis = null; }
+
+function smoothTo(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(lenis){ lenis.scrollTo(el, {offset:-70}); }
+  else{ el.scrollIntoView({behavior:'smooth'}); }
+}
+
+/* ================= LOGIN / LOGOUT ================= */
+function loginAs(r){
+  role = r;
+  $('#loginScreen').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  if(r==='visitor'){
+    $('#visitorView').style.display='block';
+    $('#cashierView').style.display='none';
+    $('#userChipVisitor').innerHTML = 'Halo, <b>Pengunjung</b>';
+    $('#fabOrder').style.display = role==='visitor' ? 'flex' : 'none';
+    renderMenu(); renderOrderPanel();
+    smoothTo('hero');
+  }
+}
+function cashierLogin(e){
+  e.preventDefault();
+  const pass = $('#cashierPass').value.trim();
+  if(pass === 'rayiel123'){
+    role = 'kasir';
+    $('#loginScreen').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    $('#visitorView').style.display='none';
+    $('#cashierView').style.display='block';
+    $('#userChipKasir').innerHTML = 'Kasir: <b>Admin Rayiel</b>';
+    renderKasirMenu(); renderKCart(); renderQueue();
+    toast('Selamat bertugas! Sistem kasir siap.');
+  } else {
+    $('#loginErr').style.display='block';
+  }
+  return false;
+}
+function logout(){
+  role = null;
+  closeCart(); closeOrderPanel(); closeStruk(); closeItemModal();
+  $('#app').classList.add('hidden');
+  $('#loginScreen').classList.remove('hidden');
+  $('#cashierPass').value=''; $('#loginErr').style.display='none';
+}
+
+/* ================= VISITOR: RENDER MENU ================= */
+function buildChips(containerId, active, onClickName){
+  const c = document.getElementById(containerId);
+  c.innerHTML = CATS.map(cat=>
+    `<button class="chip ${cat.id===active?'active':''}" onclick="${onClickName}('${cat.id}')">${cat.label}</button>`
+  ).join('');
+}
+function setCat(id){ activeCat = id; buildChips('catChips', activeCat, 'setCat'); renderMenu(); }
+function setKasirCat(id){ kasirCat = id; buildChips('catChipsKasir', kasirCat, 'setKasirCat'); renderKasirMenu(); }
+
+function menuCardHTML(m){
+  const opt = m.type==='drink'
+    ? `<span class="tag">Reg · Big &nbsp;|&nbsp; Less/50%/100%</span>`
+    : `<span class="tag">Makanan</span>`;
+  return `<article class="menu-card" onclick="openItemModal('${m.id}')">
+    <div class="menu-photo">${opt}
+      <img src="${m.img}" alt="${m.name}" loading="lazy" style="filter:hue-rotate(${m.hue||0}deg)" onerror="imgFallback(this,'${m.name}')">
+    </div>
+    <div class="menu-body">
+      <h4>${m.name}</h4>
+      <p>${m.desc}</p>
+      <div class="menu-foot">
+        <span class="price">${rupiah(m.price)}<small>${m.type==='drink'?' · Reg':' '}</small></span>
+        <button class="add-btn" title="Tambah">+</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderMenu(){
+  const q = ($('#searchInput').value||'').toLowerCase().trim();
+  let list = MENUS.filter(m => activeCat==='all' || m.cat===activeCat);
+  if(q) list = list.filter(m => (m.name+' '+m.desc+' '+CAT_LABEL[m.cat]).toLowerCase().includes(q));
+  $('#menuGrid').innerHTML = list.length
+    ? list.map(menuCardHTML).join('')
+    : `<div class="empty-menu">Menu tidak ditemukan. Coba kata kunci lain ya.</div>`;
+}
+
+/* ================= ITEM MODAL ================= */
+function openItemModal(id){
+  currentItem = menuById(id);
+  modalSize='reg'; modalSugar='full'; modalQty=1;
+  $('#imImg').src = currentItem.img;
+  $('#imImg').onerror = function(){ imgFallback(this, currentItem.name); };
+  $('#imImg').style.filter = `hue-rotate(${currentItem.hue||0}deg)`;
+  $('#imName').textContent = currentItem.name;
+  $('#imDesc').textContent = currentItem.desc;
+  const isDrink = currentItem.type==='drink';
+  $('#imSizeWrap').style.display = isDrink ? 'block':'none';
+  $('#imSugarWrap').style.display = isDrink ? 'block':'none';
+  $('#sizeReg').classList.add('active'); $('#sizeBig').classList.remove('active');
+  document.querySelectorAll('#imSugarWrap .pill').forEach((p,i)=>p.classList.toggle('active', i===2));
+  $('#imQty').textContent = '1';
+  $('#imNote').value = '';
+  updateModalTotal();
+  $('#itemModal').classList.add('open');
+}
+function closeItemModal(){ $('#itemModal').classList.remove('open'); currentItem=null; }
+function setSize(s){
+  modalSize = s;
+  $('#sizeReg').classList.toggle('active', s==='reg');
+  $('#sizeBig').classList.toggle('active', s==='big');
+  updateModalTotal();
+}
+function setSugar(v, el){
+  modalSugar = v;
+  el.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function changeQty(d){ modalQty = Math.max(1, Math.min(20, modalQty+d)); $('#imQty').textContent = modalQty; updateModalTotal(); }
+function updateModalTotal(){
+  if(!currentItem) return;
+  let p = currentItem.price + (currentItem.type==='drink' && modalSize==='big' ? BIG_EXTRA : 0);
+  $('#imTotal').textContent = rupiah(p*modalQty);
+}
+function addToCart(){
+  if(!currentItem) return;
+  const key = [currentItem.id, currentItem.type==='drink'?modalSize:'-', currentItem.type==='drink'?modalSugar:'-', $('#imNote').value.trim()].join('|');
+  const found = cart.find(c=>c.key===key);
+  if(found) found.qty = Math.min(20, found.qty + modalQty);
+  else cart.push({ key, id:currentItem.id, qty:modalQty,
+    size: currentItem.type==='drink'?modalSize:null,
+    sugar: currentItem.type==='drink'?modalSugar:null,
+    note: $('#imNote').value.trim() });
+  closeItemModal(); updateCartUI(); toast(currentItem.name + ' masuk keranjang');
+  openCart();
+}
+
+/* ================= CART (VISITOR) ================= */
+function openCart(){ $('#cartDrawer').classList.add('open'); }
+function closeCart(){ $('#cartDrawer').classList.remove('open'); }
+function cartTotals(items){
+  const subtotal = items.reduce((s,it)=>s+itemPrice(it),0);
+  const tax = Math.round(subtotal * TAX_RATE);
+  return { subtotal, tax, total: subtotal + tax };
+}
+function updateCartUI(){
+  const n = cart.reduce((s,c)=>s+c.qty,0);
+  $('#cartCount').textContent = n;
+  if(!cart.length){
+    $('#cartItems').innerHTML = `<div class="cart-empty">Keranjang masih kosong.<br>Yuk pilih menu favoritmu!</div>`;
+  } else {
+    $('#cartItems').innerHTML = cart.map((c,i)=>{
+      const m = menuById(c.id);
+      const opt = m.type==='drink'
+        ? `${SIZE_LABEL[c.size]} &middot; ${SUGAR_LABEL[c.sugar]}${c.note?'<br>Catatan: '+c.note:''}`
+        : (c.note?'Catatan: '+c.note:'');
+      return `<div class="cart-item">
+        <img src="${m.img}" style="filter:hue-rotate(${m.hue||0}deg)" onerror="imgFallback(this,'${m.name}')">
+        <div class="ci-body">
+          <h5>${m.name}</h5>
+          <div class="ci-opt">${opt}</div>
+          <div class="ci-qty">
+            <button onclick="cartQty(${i},-1)">&minus;</button><span>${c.qty}</span><button onclick="cartQty(${i},1)">+</button>
+          </div>
+        </div>
+        <div class="ci-right">
+          <span class="ci-price">${rupiah(itemPrice(c))}</span>
+          <button class="ci-del" onclick="cartDel(${i})" title="Hapus">&#128465;</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  const t = cartTotals(cart);
+  $('#cartSubtotal').textContent = rupiah(t.subtotal);
+  $('#cartTax').textContent = rupiah(t.tax);
+  $('#cartTotal').textContent = rupiah(t.total);
+}
+function cartQty(i,d){
+  cart[i].qty += d;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  updateCartUI();
+}
+function cartDel(i){ cart.splice(i,1); updateCartUI(); }
+
+/* ================= ORDER CREATION ================= */
+function createOrder(items, name, channel){
+  const t = cartTotals(items);
+  const mins = estimateMinutes(items);
+  const now = Date.now();
+  const order = {
+    id: nextOrderNo(),
+    name: name || '-',
+    channel,
+    at: now,
+    readyAt: now + mins*60000,
+    minutes: mins,
+    items: items.map(c=>({id:c.id, qty:c.qty, size:c.size, sugar:c.sugar, note:c.note})),
+    subtotal: t.subtotal, tax: t.tax, total: t.total,
+    status: 'diproses'
+  };
+  orders.unshift(order); saveOrders();
+  return order;
+}
+
+/* ================= VISITOR CHECKOUT ================= */
+function visitorCheckout(){
+  if(!cart.length){ toast('Keranjang masih kosong'); return; }
+  let name = localStorage.getItem('rayiel_name')||'';
+  name = prompt('Atas nama siapa pesanan ini?', name);
+  if(name===null) return;
+  name = (name||'').trim() || 'Tamu';
+  localStorage.setItem('rayiel_name', name);
+  const order = createOrder(cart, name, 'online');
+  cart = []; updateCartUI(); closeCart();
+  showStruk(order);
+  renderOrderPanel();
+  toast('Pesanan ' + order.id + ' dibuat. Estimasi ' + order.minutes + ' menit.');
+}
+
+/* ================= STRUK ================= */
+function showStruk(order){
+  const t = new Date(order.at);
+  const readyTime = new Date(order.readyAt);
+  const hhmm = d => d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const itemsHTML = order.items.map(it=>{
+    const m = menuById(it.id);
+    const opt = m.type==='drink' ? `${SIZE_LABEL[it.size]} &middot; ${SUGAR_LABEL[it.sugar]}` : CAT_LABEL[m.cat];
+    return `<div class="struk-item">
+      <div class="nm">${it.qty}&times; ${m.name}<small>${opt}${it.note?' &middot; '+it.note:''}</small></div>
+      <div class="pr">${rupiah((m.price+(m.type==='drink'&&it.size==='big'?BIG_EXTRA:0))*it.qty)}</div>
+    </div>`;
+  }).join('');
+  $('#strukContent').innerHTML = `
+    <div class="struk-head">
+      <h3>RAYIEL CAFE</h3>
+      <p>Jl. Kenangan No. 17, Bandung &middot; +62 812-3456-7890</p>
+    </div>
+    <div class="struk-meta">
+      <span>No: <b>${order.id}</b></span>
+      <span>${t.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})} ${hhmm(t)}</span>
+    </div>
+    <div class="struk-meta"><span>Pelanggan: ${order.name}</span><span>${order.channel==='online'?'Pesan Online':'Kasir'}</span></div>
+    <div class="struk-items">${itemsHTML}</div>
+    <div class="struk-sum">
+      <div><span>Subtotal</span><span>${rupiah(order.subtotal)}</span></div>
+      <div><span>PB1 (10%)</span><span>${rupiah(order.tax)}</span></div>
+      <div class="grand"><span>TOTAL</span><span>${rupiah(order.total)}</span></div>
+    </div>
+    <div class="struk-est">
+      Estimasi pesanan siap<br>
+      <b>&#8776; ${order.minutes} menit</b> &mdash; sekitar pukul <b>${hhmm(readyTime)}</b>
+    </div>
+    <div class="countdown-big" id="strukCountdown" data-oid="${order.id}">--:--</div>
+    <div class="progress"><i id="strukProg" style="width:100%"></i></div>
+    <div class="ready-banner" id="strukReady">
+      &#10004; PESANANMU SIAP DIAMBIL!
+      <div class="qbox" id="strukQR"></div>
+      <p>Tunjukkan QR ini ke kasir saat pengambilan</p>
+    </div>
+    <div class="struk-qr" id="strukQRstatic">
+      <div class="qbox" id="strukQR0"></div>
+      <p>Scan / tunjukkan kode ini di kasir<br>untuk verifikasi &amp; pengambilan</p>
+    </div>
+    <div class="struk-foot">Terima kasih sudah mampir ke Rayiel Cafe.<br>Sampai jumpa lagi!</div>
+  `;
+  makeQR('strukQR0', `RAYIEL|${order.id}|${order.total}`);
+  $('#strukModal').classList.add('open');
+}
+function closeStruk(){ $('#strukModal').classList.remove('open'); }
+
+/* ================= ORDER PANEL (Pengunjung) ================= */
+function openOrderPanel(){ renderOrderPanel(); $('#orderPanel').classList.add('open'); }
+function closeOrderPanel(){ $('#orderPanel').classList.remove('open'); }
+function renderOrderPanel(){
+  const mine = orders.filter(o=>o.status!=='diambil');
+  if(!mine.length){
+    $('#opBody').innerHTML = `<div class="cart-empty">Belum ada pesanan aktif.<br>Pesan dulu yuk, kami siapkan dengan cinta.</div>`;
+    return;
+  }
+  $('#opBody').innerHTML = mine.map(o=>{
+    const itemsTxt = o.items.map(it=>{
+      const m = menuById(it.id);
+      const opt = m.type==='drink' ? `${it.size==='big'?'Big':'Reg'} · ${SUGAR_LABEL[it.sugar].replace('Gula ','')}` : CAT_LABEL[m.cat];
+      return `${it.qty}× ${m.name} <i style="color:var(--pink-400)">(${opt})</i>`;
+    }).join('<br>');
+    const done = o.status==='siap';
+    return `<div class="order-card">
+      <div class="oc-top">
+        <span class="oc-no">${o.id} &middot; ${o.name}</span>
+        <span class="oc-status ${done?'st-siap':'st-proses'}" id="st-${o.id}">${done?'SIAP DIAMBIL':'DIPROSES'}</span>
+      </div>
+      <div class="oc-items">${itemsTxt}</div>
+      <div class="countdown-big" style="font-size:28px" data-oid="${o.id}">--:--</div>
+      <div class="progress"><i data-poid="${o.id}" style="width:100%"></i></div>
+      <div class="ready-banner" id="rb-${o.id}">
+        &#10004; PESANAN SIAP! Tunjukkan QR ke kasir
+        <div class="qbox" id="qr-${o.id}"></div>
+      </div>
+      <div class="oc-foot" style="margin-top:8px"><span>Total ${rupiah(o.total)}</span><span>${o.minutes} mnt estimasi</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* ================= LIVE COUNTDOWN TICKER ================= */
+function fmtLeft(ms){
+  const s = Math.max(0, Math.ceil(ms/1000));
+  const m = Math.floor(s/60);
+  return String(m).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+setInterval(()=>{
+  if(!orders.length) return;
+  const now = Date.now();
+  let changed = false;
+  orders.forEach(o=>{
+    if(o.status==='diproses' && now >= o.readyAt){ o.status='siap'; changed=true; }
+  });
+  if(changed){ saveOrders(); if(role==='visitor') renderOrderPanel(); if(role==='kasir') renderQueue(); }
+
+  document.querySelectorAll('[data-oid]').forEach(el=>{
+    const o = orders.find(x=>x.id===el.dataset.oid);
+    if(!o) return;
+    if(o.status==='diproses'){
+      el.textContent = fmtLeft(o.readyAt - now);
+      const prog = document.getElementById('strukProg');
+      if(prog) prog.style.width = Math.max(0, Math.min(100, (o.readyAt-now)/(o.minutes*60000)*100)) + '%';
+    } else {
+      el.textContent = '00:00';
+      const prog = document.getElementById('strukProg');
+      if(prog) prog.style.width = '0%';
+      const rb = document.getElementById('strukReady');
+      if(rb && !rb.classList.contains('show')){ rb.classList.add('show'); makeQR('strukQR', `RAYIEL|${o.id}|AMBIL`); }
+    }
+  });
+  document.querySelectorAll('[data-poid]').forEach(el=>{
+    const o = orders.find(x=>x.id===el.dataset.poid);
+    if(!o) return;
+    if(o.status==='diproses'){
+      el.style.width = Math.max(0, Math.min(100, (o.readyAt-now)/(o.minutes*60000)*100)) + '%';
+    } else {
+      el.style.width = '0%';
+      const rb = document.getElementById('rb-'+o.id);
+      if(rb && !rb.classList.contains('show')){
+        rb.classList.add('show');
+        makeQR('qr-'+o.id, `RAYIEL|${o.id}|AMBIL`);
+        const st = document.getElementById('st-'+o.id);
+        if(st){ st.textContent='SIAP DIAMBIL'; st.className='oc-status st-siap'; }
+        const fab = document.getElementById('fabOrder');
+        if(fab) fab.classList.add('siap');
+      }
+    }
+  });
+  document.querySelectorAll('[data-qpid]').forEach(el=>{
+    const o = orders.find(x=>x.id===el.dataset.qpid);
+    if(!o) return;
+    const qt = document.getElementById('qt-'+o.id);
+    if(o.status==='diproses'){
+      el.style.width = Math.max(0, Math.min(100, (o.readyAt-now)/(o.minutes*60000)*100)) + '%';
+      if(qt){ qt.textContent = fmtLeft(o.readyAt - now); qt.classList.remove('done'); }
+    } else {
+      el.style.width = '0%';
+      if(qt){ qt.textContent = 'SIAP'; qt.classList.add('done'); }
+    }
+  });
+}, 1000);
+
+/* ================= CASHIER: POS ================= */
+function renderKasirMenu(){
+  buildChips('catChipsKasir', kasirCat, 'setKasirCat');
+  let list = MENUS.filter(m => kasirCat==='all' || m.cat===kasirCat);
+  $('#kasirMenuGrid').innerHTML = list.map(m=>`
+    <button class="k-item" onclick="kasirAdd('${m.id}')">
+      <img src="${m.img}" style="filter:hue-rotate(${m.hue||0}deg)" onerror="imgFallback(this,'${m.name}')" loading="lazy">
+      <div class="k-body"><h5>${m.name}</h5><p>${rupiah(m.price)}</p></div>
+    </button>`).join('');
+}
+function kasirAdd(id){
+  const m = menuById(id);
+  if(m.type==='drink'){
+    // minuman: minta size & gula lewat modal cepat
+    openItemModal(id);
+    // setelah tambah ke keranjang visitor, pindahkan ke kCart
+    _kasirCapture = true;
+  } else {
+    const found = kCart.find(c=>c.id===id && !c.size && !c.note);
+    if(found) found.qty++;
+    else kCart.push({key:'k'+id+Date.now(), id, qty:1, size:null, sugar:null, note:''});
+    renderKCart();
+  }
+}
+let _kasirCapture = false;
+const _origAddToCart = addToCart;
+addToCart = function(){
+  if(_kasirCapture && role==='kasir'){
+    _kasirCapture = false;
+    const m = currentItem;
+    kCart.push({ key:'k'+m.id+modalSize+modalSugar+Date.now(), id:m.id, qty:modalQty, size:m.type==='drink'?modalSize:null, sugar:m.type==='drink'?modalSugar:null, note:$('#imNote').value.trim() });
+    closeItemModal(); currentItem=null; renderKCart();
+    toast(m.name + ' ditambahkan');
+    return;
+  }
+  _origAddToCart();
+};
+function renderKCart(){
+  const box = $('#kcItems');
+  if(!kCart.length) box.innerHTML = `<div class="cart-empty" style="padding:30px 10px">Belum ada item. Klik menu untuk menambah.</div>`;
+  else box.innerHTML = kCart.map((c,i)=>{
+    const m = menuById(c.id);
+    const opt = m.type==='drink' ? `${SIZE_LABEL[c.size]} &middot; ${SUGAR_LABEL[c.sugar]}` : CAT_LABEL[m.cat];
+    return `<div class="kc-item">
+      <div><b>${c.qty}&times; ${m.name}</b><small>${opt}${c.note?' · '+c.note:''}</small></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-weight:800;color:var(--pink-600)">${rupiah(itemPrice(c))}</span>
+        <button onclick="kDel(${i})">&times;</button>
+      </div>
+    </div>`;
+  }).join('');
+  const t = cartTotals(kCart);
+  $('#kcSubtotal').textContent = rupiah(t.subtotal);
+  $('#kcTax').textContent = rupiah(t.tax);
+  $('#kcTotal').textContent = rupiah(t.total);
+  calcChange();
+}
+function kDel(i){ kCart.splice(i,1); renderKCart(); }
+function setCash(v){ $('#cashPaid').value = v; calcChange(); }
+function calcChange(){
+  const t = cartTotals(kCart).total;
+  const paid = parseInt($('#cashPaid').value||'0',10);
+  $('#kcChange').textContent = rupiah(Math.max(0, paid - t));
+}
+function kasirCheckout(){
+  if(!kCart.length){ toast('Tambahkan item dulu'); return; }
+  const t = cartTotals(kCart);
+  const paid = parseInt($('#cashPaid').value||'0',10);
+  if(paid < t){ toast('Uang tunai kurang dari total'); return; }
+  const order = createOrder(kCart, 'Pelanggan Toko', 'kasir');
+  order.paid = paid; order.change = paid - t;
+  orders[0] = order; saveOrders();
+  kCart = []; $('#cashPaid').value=''; renderKCart();
+  showStruk(order);
+  renderQueue();
+  toast('Pembayaran diterima — kembalian ' + rupiah(order.change));
+}
+
+/* ================= CASHIER: QUEUE ================= */
+function switchKasirTab(t){
+  $('#tabKasir').classList.toggle('active', t==='kasir');
+  $('#tabAntrian').classList.toggle('active', t==='antrian');
+  $('#kasirTab').classList.toggle('hidden', t!=='kasir');
+  $('#antrianTab').classList.toggle('hidden', t!=='antrian');
+  if(t==='antrian') renderQueue();
+}
+function renderQueue(){
+  const list = orders.filter(o=>o.status!=='diambil');
+  if(!list.length){
+    $('#queueGrid').innerHTML = `<div class="queue-empty">Tidak ada antrian. Semua pesanan selesai!</div>`;
+    return;
+  }
+  $('#queueGrid').innerHTML = list.map(o=>{
+    const done = o.status==='siap';
+    const itemsTxt = o.items.map(it=>{
+      const m = menuById(it.id);
+      const opt = m.type==='drink' ? `${it.size==='big'?'Big':'Reg'} · ${SUGAR_LABEL[it.sugar].replace('Gula ','')}` : CAT_LABEL[m.cat];
+      return `${it.qty}× ${m.name} (${opt})`;
+    }).join('<br>');
+    return `<div class="queue-card">
+      <div class="q-top">
+        <span class="q-no">${o.id} &middot; ${o.name}</span>
+        <span class="oc-status ${done?'st-siap':'st-proses'}">${done?'SIAP':'DIPROSES'}</span>
+      </div>
+      <div class="q-items">${itemsTxt}</div>
+      <div class="q-timer ${done?'done':''}" id="qt-${o.id}">--:--</div>
+      <div class="progress"><i data-qpid="${o.id}" style="width:100%"></i></div>
+      ${done ? `<div class="pickup-box"><span id="qqr-${o.id}"></span></div>` : ''}
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="color:var(--pink-600);font-size:15px">${rupiah(o.total)}</b>
+        <button class="btn ${done?'btn-pink':'btn-soft'}" style="padding:10px 18px;font-size:13px" onclick="pickupOrder('${o.id}')">${done?'Konfirmasi Diambil':'Batalkan Pesanan'}</button>
+      </div>
+    </div>`;
+  }).join('');
+  list.forEach(o=>{ if(o.status==='siap') makeQR('qqr-'+o.id, `RAYIEL|${o.id}|AMBIL`); });
+}
+function pickupOrder(id){
+  const o = orders.find(x=>x.id===id);
+  if(!o) return;
+  if(o.status==='siap'){
+    o.status='diambil'; saveOrders();
+    toast(id + ' diambil pelanggan. Pesanan selesai!');
+  } else {
+    if(!confirm('Batalkan pesanan ' + id + '?')) return;
+    o.status='diambil'; saveOrders();
+    toast(id + ' dibatalkan.');
+  }
+  renderQueue();
+}
+
+/* ================= INIT ================= */
+(function init(){
+  loadOrders();
+  // marquee
+  const words = ['Kopi','Coklat','Matcha','Squash','Milk','Tea','Bakery','Dessert','Makanan Berat','Snack'];
+  $('#marqueeTrack').innerHTML = Array(2).fill(words.map(w=>`<span>&#10022; ${w}</span>`).join('')).join('');
+  // hero image
+  const hero = $('#heroImg');
+  hero.src = IMG.kopi1; hero.onerror = function(){ imgFallback(this,'Rayiel'); };
+  buildChips('catChips', 'all', 'setCat');
+  buildChips('catChipsKasir', 'all', 'setKasirCat');
+  renderMenu(); updateCartUI(); renderKCart();
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeItemModal(); closeCart(); closeOrderPanel(); closeStruk(); } });
+})();
+</script>
+</body>
+</html>
